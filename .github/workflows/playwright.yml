@@ -9,6 +9,8 @@ on:
 jobs:
   e2e-login:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.50.0-noble
     timeout-minutes: 15
     steps:
       - name: Checkout código
@@ -23,8 +25,8 @@ jobs:
       - name: Instalar dependencias del proyecto
         run: npm ci
 
-      - name: Instalar navegador Chromium y dependencias del SO
-        run: npx playwright install --with-deps chromium
+      #- name: Instalar navegador Chromium y dependencias del SO
+        #run: npx playwright install --with-deps chromium
 
       - name: Ejecutar pruebas de login
         env:
