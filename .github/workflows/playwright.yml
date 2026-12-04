@@ -25,8 +25,8 @@ jobs:
       - name: Instalar dependencias del proyecto
         run: npm ci
 
-      #- name: Instalar navegador Chromium y dependencias del SO
-        #run: npx playwright install --with-deps chromium
+      - name: Instalar navegador Chromium y dependencias del SO
+        run: npx playwright install chromium
 
       - name: Ejecutar pruebas de login
         env:
